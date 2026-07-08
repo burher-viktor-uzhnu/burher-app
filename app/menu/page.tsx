@@ -1,4 +1,5 @@
-import MenuCard from "./MenuCard";
+import MenuFilter from "@/components/MenuFilter";
+
 export default function MenuPage() {
   return (
     <div>
