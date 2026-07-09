@@ -1,9 +1,19 @@
 import MenuCard from "@/components/MenuCard";
 
-const popularBurgers = [
-  { id: 1, name: "Класик Бургер", description: "Соковита котлета, сир чеддер, мариновані огірки, фірмовий соус.", price: 160, emoji: "🍔", category: "Бургери", available: true },
-  { id: 2, name: "BBQ Бекон", description: "Яловичина на грилі, хрусткий бекон, цибулеві кільця, соус барбекю.", price: 195, emoji: "🥓", category: "Бургери", available: true },
-  { id: 3, name: "Кріспі Чикен", description: "Хрустке куряче філе у паніровці, свіжий салат, майонезний соус.", price: 150, emoji: "🍗", category: "Бургери", available: true },
+interface Burger {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  emoji: string;
+  category: string;
+  available: boolean;
+}
+
+const popularBurgers: Burger[] = [
+  { id: "classic-burger", name: "Класик Бургер", description: "Соковита котлета, сир чеддер, мариновані огірки, фірмовий соус.", price: 160, emoji: "🍔", category: "Бургери", available: true },
+  { id: "bbq-burger", name: "BBQ Бекон", description: "Яловичина на грилі, хрусткий бекон, цибулеві кільця, соус барбекю.", price: 195, emoji: "🥓", category: "Бургери", available: true },
+  { id: "crispy-chicken", name: "Кріспі Чикен", description: "Хрустке куряче філе у паніровці, свіжий салат, майонезний соус.", price: 150, emoji: "🍗", category: "Бургери", available: true },
 ];
 
 export default function Home() {
