@@ -1,55 +1,35 @@
-import { NextResponse } from "next/server";
-import { authorize } from "@/lib/authorize";
-import fs from "fs";
-import path from "path";
+import { NextResponse } from 'next/server'
+import { drinks, addDrink } from '@/lib/drinks'
 
-const filePath = path.join(process.cwd(), "lib", "local_database.json");
+export async function GET(request) {
+  const { searchParams } = new URL(request.url)
+  const category = searchParams.get('category')
+  const search = searchParams.get('search')
 
-function readLocalData() {
-  if (!fs.existsSync(filePath)) return { drinks: [], users: [] };
-  try {
-    const content = fs.readFileSync(filePath, "utf-8");
-    const parsed = JSON.parse(content);
-    return Array.isArray(parsed) ? { drinks: parsed, users: [] } : parsed;
-  } catch {
-    return { drinks: [], users: [] };
+  let result = [...drinks]
+
+  if (category && category !== 'Всі') {
+    result = result.filter(drink => drink.category === category)
   }
+  if (search) {
+    result = result.filter(drink => drink.name.toLowerCase().includes(search.toLowerCase()))
+  }
+
+  return NextResponse.json(result)
 }
 
-function writeLocalData(data: any) {
-  fs.writeFileSync(filePath, JSON.stringify(data, null, 2), "utf-8");
-}
-
-export async function GET() {
-  const db = readLocalData();
-  return NextResponse.json(db.drinks || []);
-}
-
-export async function POST(request: Request) {
-  // Перевірка прав: Тільки адмін може створювати нові бургери
-  const { error } = await authorize("admin");
-  if (error) return error;
-
+export async function POST(request) {
   try {
-    const body = await request.json();
-    const db = readLocalData();
-
-    const newDrink = {
-      _id: String(Date.now()),
-      name: body.name,
-      description: body.description,
-      price: Number(body.price),
-      emoji: body.emoji || "🍔",
-      category: body.category,
-      available: true,
-      createdAt: new Date().toISOString(),
-    };
-
-    db.drinks.push(newDrink);
-    writeLocalData(db);
-
-    return NextResponse.json(newDrink, { status: 201 });
-  } catch {
-    return NextResponse.json({ error: "Помилка збереження" }, { status: 500 });
+    const body = await request.json()
+    if (!body.name || !body.category || !body.price) {
+      return NextResponse.json({ error: 'Поля name, category та price є обов\'язковими' }, { status: 400 })
+    }
+    if (typeof body.price !== 'number' || body.price <= 0) {
+      return NextResponse.json({ error: 'Ціна має бути додатнім числом' }, { status: 400 })
+    }
+    const newDrink = addDrink(body)
+    return NextResponse.json(newDrink, { status: 201 })
+  } catch (error) {
+    return NextResponse.json({ error: 'Невалідний JSON' }, { status: 400 })
   }
 }

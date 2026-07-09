@@ -1,65 +1,72 @@
-import Link from "next/link";
-import { drinks } from "@/lib/drinks";
+'use client'
+import { useState, useEffect } from 'react'
+import Link from 'next/link'
 
-export const metadata = {
-  title: "Управління напоями",
-};
+export default function DrinksPage() {
+  const [drinks, setDrinks] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-export default function DrinksListPage() {
+  async function fetchDrinks() {
+    try {
+      setLoading(true)
+      const response = await fetch('/api/drinks')
+      if (!response.ok) throw new Error('Помилка завантаження')
+      const data = await response.json()
+      setDrinks(data)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => { fetchDrinks() }, [])
+
+  async function handleDelete(id) {
+    if (!confirm('Видалити цей напій?')) return
+    try {
+      const response = await fetch(`/api/drinks/${id}`, { method: 'DELETE' })
+      if (!response.ok) throw new Error('Помилка видалення')
+      fetchDrinks()
+    } catch (err) {
+      alert(err.message)
+    }
+  }
+
+  if (loading) return <div className="text-center py-12 text-gray-900">Завантаження...</div>
+  if (error) return <div className="text-red-600 p-4">{error}</div>
+
   return (
     <div>
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Напої</h1>
-        <Link
-          href="/dashboard/drinks/new"
-          className="bg-amber-700 text-white px-6 py-2 rounded hover:bg-amber-800 transition"
-        >
-          + Додати напій
-        </Link>
+        <h1 className="text-3xl font-bold text-gray-900">Напої ({drinks.length})</h1>
+        <Link href="/dashboard/drinks/new" className="bg-amber-700 text-white px-4 py-2 rounded hover:bg-amber-800">+ Додати напій</Link>
       </div>
-
       <div className="bg-white rounded-lg shadow overflow-hidden">
-        <table className="w-full">
+        <table className="w-full text-gray-900">
           <thead className="bg-gray-50">
             <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Назва</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Категорія</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Ціна</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Статус</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Дії</th>
+              <th className="px-6 py-3 text-left text-sm font-medium">Назва</th>
+              <th className="px-6 py-3 text-left text-sm font-medium">Категорія</th>
+              <th className="px-6 py-3 text-left text-sm font-medium">Ціна</th>
+              <th className="px-6 py-3 text-left text-sm font-medium">Наявність</th>
+              <th className="px-6 py-3 text-left text-sm font-medium">Дії</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-200">
-            {drinks.map((drink) => (
-              <tr key={drink.id} className="hover:bg-gray-50">
-                <td className="px-6 py-4">
-                  <div className="flex items-center gap-2">
-                    <span>{drink.emoji}</span>
-                    <span className="font-medium text-gray-900">{drink.name}</span>
-                  </div>
-                </td>
-                <td className="px-6 py-4 text-gray-700">{drink.category}</td>
-                <td className="px-6 py-4 text-gray-700">{drink.price} грн</td>
-                <td className="px-6 py-4">
-                  {drink.available ? (
-                    <span className="text-xs px-2 py-1 rounded bg-green-100 text-green-700">В наявності</span>
-                  ) : (
-                    <span className="text-xs px-2 py-1 rounded bg-red-100 text-red-700">Немає</span>
-                  )}
-                </td>
-                <td className="px-6 py-4">
-                  <Link
-                    href={`/dashboard/drinks/${drink.id}`}
-                    className="text-amber-700 hover:underline"
-                  >
-                    Переглянути
-                  </Link>
-                </td>
+          <tbody>
+            {drinks.map(drink => (
+              <tr key={drink.id} className="border-t hover:bg-gray-50">
+                <td className="px-6 py-4"><Link href={`/dashboard/drinks/${drink.id}`} className="text-blue-600 hover:underline">{drink.emoji} {drink.name}</Link></td>
+                <td className="px-6 py-4 text-gray-600">{drink.category}</td>
+                <td className="px-6 py-4 text-gray-600">{drink.price} грн</td>
+                <td className="px-6 py-4"><span className={`px-2 py-1 rounded text-sm ${drink.available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>{drink.available ? 'В наявності' : 'Немає'}</span></td>
+                <td className="px-6 py-4"><button onClick={() => handleDelete(drink.id)} className="text-red-600 hover:text-red-800">Видалити</button></td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
     </div>
-  );
+  )
 }
