@@ -1,29 +1,39 @@
-'use client';
-import { useState } from 'react';
-import MenuCard from '@/components/MenuCard';
+"use client";
+import { useState } from "react";
+import MenuCard from "./MenuCard";
 
-const menuItems = [
-  { id: 1, name: "Класик Бургер", description: "Соковита котлета, сир чеддер, мариновані огірки, фірмовий соус.", price: 160, emoji: "🍔", category: "Бургери", available: true },
-  { id: 2, name: "BBQ Бекон", description: "Яловичина на грилі, хрусткий бекон, цибулеві кільця, соус барбекю.", price: 195, emoji: "🥓", category: "Бургери", available: true },
-  { id: 3, name: "Кріспі Чикен", description: "Хрустке куряче філе у паніровці, свіжий салат, майонезний соус.", price: 150, emoji: "🍗", category: "Бургери", available: true },
-  { id: 4, name: "Дабл Чізбургер", description: "Дві соковиті котлети, подвійний сир чеддер, цибуля, кетчуп та гірчиця.", price: 230, emoji: "🧀", category: "Бургери", available: true },
-  { id: 5, name: "Гострий Чилі Бургер", description: "Яловичина, перець халапеньо, сир, гострий соус шрирача.", price: 185, emoji: "🌶️", category: "Бургери", available: false },
-  { id: 6, name: "Картопля Фрі", description: "Золотиста хрустка картопля, посипана морською сіллю.", price: 65, emoji: "🍟", category: "Гарніри", available: true },
-  { id: 7, name: "Цибулеві кільця", description: "Кільця цибулі у хрустячому клярі фрі.", price: 75, emoji: "🧅", category: "Гарніри", available: true },
-  { id: 8, name: "Кока-Кола", description: "Класичний освіжаючий газований напій.", price: 40, emoji: "🥤", category: "Напої", available: true },
-  { id: 9, name: "Крафтове Пиво", description: "Світле нефільтроване пиво місцевої броварні.", price: 90, emoji: "🍺", category: "Напої", available: false },
+interface MenuItem {
+  id: string; // Робимо id рядком, як у drinks.ts
+  name: string;
+  description: string;
+  price: number;
+  emoji: string;
+  category: string;
+  available: boolean;
+}
+
+const menuItems: MenuItem[] = [
+  { id: "classic-burger", name: "Класик Бургер", description: "Соковита котлета, сир чеддер, мариновані огірки, фірмовий соус.", price: 160, emoji: "🍔", category: "Бургери", available: true },
+  { id: "bbq-burger", name: "BBQ Бекон", description: "Яловичина на грилі, хрусткий бекон, цибулеві кільця, соус барбекю.", price: 195, emoji: "🥓", category: "Бургери", available: true },
+  { id: "crispy-chicken", name: "Кріспі Чикен", description: "Хрустке куряче філе у паніровці, свіжий салат, майонезний соус.", price: 150, emoji: "🍗", category: "Бургери", available: true },
+  { id: "double-cheese", name: "Дабл Чізбургер", description: "Дві соковиті котлети, подвійний сир чеддер, цибуля, кетчуп та гірчиця.", price: 230, emoji: "🧀", category: "Бургери", available: true },
+  { id: "chili-burger", name: "Гострий Чилі Бургер", description: "Яловичина, перець халапеньо, сир, гострий соус шрирача.", price: 185, emoji: "🌶️", category: "Бургери", available: false },
+  { id: "french-fries", name: "Картопля Фрі", description: "Золотиста хрустка картопля, посипана морською сіллю.", price: 65, emoji: "🍟", category: "Гарніри", available: true },
+  { id: "onion-rings", name: "Цибулеві кільця", description: "Кільця цибулі у хрустячому клярі фрі.", price: 75, emoji: "🧅", category: "Гарніри", available: true },
+  { id: "cola", name: "Кока-Кола", description: "Класичний освіжаючий газований напій.", price: 40, emoji: "🥤", category: "Напої", available: true },
+  { id: "craft-beer", name: "Крафтове Пиво", description: "Світле нефільтроване пиво місцевої броварні.", price: 90, emoji: "🍺", category: "Напої", available: false },
 ];
 
 const categories = ["Всі", ...Array.from(new Set(menuItems.map(item => item.category)))];
 
 export default function MenuFilter() {
-  const [search, setSearch] = useState('');
-  const [activeCategory, setActiveCategory] = useState('Всі');
+  const [search, setSearch] = useState("");
+  const [activeCategory, setActiveCategory] = useState("Всі");
   const [showAvailableOnly, setShowAvailableOnly] = useState(false);
 
   const filteredItems = menuItems.filter(item => {
     const matchesSearch = item.name.toLowerCase().includes(search.toLowerCase());
-    const matchesCategory = activeCategory === 'Всі' || item.category === activeCategory;
+    const matchesCategory = activeCategory === "Всі" || item.category === activeCategory;
     const matchesAvailability = !showAvailableOnly || item.available;
     return matchesSearch && matchesCategory && matchesAvailability;
   });
@@ -47,8 +57,8 @@ export default function MenuFilter() {
             onClick={() => setActiveCategory(cat)}
             className={`px-5 py-2 rounded-xl font-bold transition duration-200 cursor-pointer text-sm ${
               activeCategory === cat
-                ? 'bg-orange-500 text-white shadow-md'
-                : 'bg-white text-gray-700 hover:bg-amber-100 border border-amber-100'
+                ? "bg-orange-500 text-white shadow-md"
+                : "bg-white text-gray-700 hover:bg-amber-100 border border-amber-100"
             }`}
           >
             {cat}

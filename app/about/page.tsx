@@ -1,21 +1,42 @@
-export default function AboutPage() {
+import MenuCard from "@/components/MenuCard";
+
+const popularBurgers = [
+  { id: 1, name: "Класик Бургер", description: "Соковита котлета, сир чеддер, мариновані огірки, фірмовий соус.", price: 160, emoji: "🍔", category: "Бургери", available: true },
+  { id: 2, name: "BBQ Бекон", description: "Яловичина на грилі, хрусткий бекон, цибулеві кільця, соус барбекю.", price: 195, emoji: "🥓", category: "Бургери", available: true },
+  { id: 3, name: "Кріспі Чикен", description: "Хрустке куряче філе у паніровці, свіжий салат, майонезний соус.", price: 150, emoji: "🍗", category: "Бургери", available: true },
+];
+
+export default function Home() {
   return (
-    <div className="py-16">
-      <div className="container mx-auto px-4 max-w-3xl bg-white p-8 rounded-xl shadow-md border border-amber-100">
-        <h1 className="text-4xl font-extrabold mb-6 text-gray-900 border-b-2 border-orange-500 pb-2 tracking-tight">
-          Про проект BURHER
-        </h1>
-        <p className="text-lg text-gray-700 mb-4 leading-relaxed">
-          Ласкаво просимо до нашої технологічної крафтової бургерної! Цей веб-застосунок створено як практичний проект для демонстрації можливостей сучасного фреймворку Next.js та стилізації за допомогою Tailwind CSS.
-        </p>
-        <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-          Наша мета — поєднати зручний та швидкий інтерфейс для користувача із високою швидкістю завантаження сторінок завдяки Server Component архітектурі та реактивним фільтрам.
-        </p>
-        <div className="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-lg">
-          <p className="font-bold text-orange-900">Розробник проекту:</p>
-          <p className="text-orange-800 font-medium">Студент УжНУ: burher.viktor@student.uzhnu.edu.ua</p>
+    <div>
+      {/* Hero секція */}
+      <section className="bg-gradient-to-r from-amber-500 to-orange-600 text-white py-20 shadow-inner">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-5xl font-black mb-4 drop-shadow-md tracking-tight">
+            Крафтова Бургерна "BURHER"
+          </h1>
+          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto font-medium">
+            Найсоковитіші бургери у місті з 100% натурального м'яса та авторськими соусами. Замовляйте онлайн за лічені хвилини!
+          </p>
+          <button className="bg-white text-orange-600 px-8 py-3 rounded-lg font-bold hover:bg-orange-50 transition shadow-lg text-lg">
+            Замовити зараз
+          </button>
         </div>
-      </div>
+      </section>
+
+      {/* Популярні позиції */}
+      <section className="py-16">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-extrabold text-center mb-12 text-gray-900 tracking-tight">
+            🔥 Бестселери тижня
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {popularBurgers.map(burger => (
+              < MenuCard  key={burger.id} {...burger} />
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

@@ -1,54 +1,59 @@
-'use client'; // <-- ЦЕЙ РЯДОК ВСЕ ВИПРАВЛЯЄ!
+export const metadata = {
+  title: "Контакти",
+  description: "Зв'яжіться з кав'ярнею «Кофеїн»",
+};
 
 export default function ContactPage() {
   return (
-    <div className="container mx-auto px-4 py-12 max-w-4xl">
-      <h1 className="text-4xl font-black text-white mb-2 tracking-tight">
-        📞 Наші <span className="text-amber-500">Контакти</span>
-      </h1>
-      <p className="text-gray-400 font-medium mb-8">
-        Зв'яжіться з нами для замовлень, відгуків або співпраці
-      </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Картка з інформацією */}
-        <div className="bg-white rounded-2xl border border-amber-100 p-8 shadow-sm space-y-6">
-          <div>
-            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">📍 Адреса закладів</h3>
-            <p className="text-gray-800 font-bold text-lg">вул. Хрещатик, 12, Київ</p>
-            <p className="text-gray-500 font-medium text-sm">Головний ресторан та доставка</p>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">📞 Телефон гарячої лінії</h3>
-            <p className="text-gray-800 font-black text-2xl text-orange-600">0 800 500 600</p>
-            <p className="text-gray-500 font-medium text-sm">Дзвінки безкоштовні (09:00 - 23:00)</p>
-          </div>
-
-          <div>
-            <h3 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">✉️ Електронна пошта</h3>
-            <p className="text-gray-800 font-bold hover:text-orange-500 transition">info@burher-craft.com</p>
-          </div>
+    <div>
+      <section className="bg-gradient-to-r from-amber-800 to-amber-600 text-white py-12">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="text-4xl font-bold mb-2">Контакти</h1>
+          <p className="text-lg opacity-90">Ми завжди раді вас бачити</p>
         </div>
+      </section>
 
-        {/* Швидка форма зворотного зв'язку */}
-        <div className="bg-white rounded-2xl border border-amber-100 p-8 shadow-sm">
-          <h2 className="text-xl font-black text-gray-900 mb-4">Напишіть нам</h2>
-          <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+      <section className="py-12">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div>
-              <label className="block text-sm font-bold text-gray-700 mb-1">Ваше ім'я</label>
-              <input type="text" className="w-full border border-gray-200 p-2.5 rounded-xl focus:outline-orange-500 text-black font-medium" placeholder="Іван" />
+              <h2 className="text-2xl font-bold mb-6 text-gray-900">Наші контакти</h2>
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">📍</span>
+                  <div>
+                    <p className="font-semibold text-gray-900">Адреса</p>
+                    <p className="text-gray-600">вул. Хрещатик, 1, Київ</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">📞</span>
+                  <div>
+                    <p className="font-semibold text-gray-900">Телефон</p>
+                    <p className="text-gray-600">+380 44 123-45-67</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-2xl">🕒</span>
+                  <div>
+                    <p className="font-semibold text-gray-900">Графік роботи</p>
+                    <p className="text-gray-600">Пн-Пт: 8:00 - 22:00</p>
+                    <p className="text-gray-600">Сб-Нд: 9:00 - 23:00</p>
+                  </div>
+                </div>
+              </div>
             </div>
             <div>
-              <label className="block text-sm font-bold text-gray-700 mb-1">Повідомлення</label>
-              <textarea rows={3} className="w-full border border-gray-200 p-2.5 rounded-xl focus:outline-orange-500 text-black font-medium" placeholder="Ваш відгук або запитання..."></textarea>
+              <h2 className="text-2xl font-bold mb-6 text-gray-900">Напишіть нам</h2>
+              <div className="bg-gray-50 p-6 rounded-lg">
+                <p className="text-gray-600">
+                  Форма зворотного зв'язку буде додана пізніше (тиждень 12).
+                </p>
+              </div>
             </div>
-            <button className="bg-orange-500 text-white font-bold w-full py-3 rounded-xl hover:bg-orange-600 transition cursor-pointer">
-              Надіслати
-            </button>
-          </form>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }
