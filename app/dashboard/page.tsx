@@ -1,24 +1,49 @@
-import Link from "next/link";
+import { drinks } from "@/lib/drinks";
 
-export default async function DashboardPage() {
-  // Штучна затримка для демонстрації скелетону
-  await new Promise(resolve => setTimeout(resolve, 1000));
-
+export default function DashboardPage() {
   return (
-    <div>
-      <h1 className="text-3xl font-black mb-6">📊 Огляд адмін-панелі</h1>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
-          <h3 className="text-gray-400 text-xs font-bold uppercase">Всього бургерів</h3>
-          <p className="text-3xl font-black mt-2 text-orange-600">5 позицій</p>
+    <div className="space-y-8">
+      {/* Верхня панель */}
+      <div className="flex justify-between items-center bg-gray-800 p-6 rounded-2xl border border-gray-700">
+        <div>
+          <h1 className="text-2xl font-black text-white">📊 Моніторинг товарів</h1>
+          <p className="text-sm text-gray-400">Управління меню та актуальними позиціями закладу</p>
         </div>
-        <div className="bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
-          <h3 className="text-gray-400 text-xs font-bold uppercase">Активні замовлення</h3>
-          <p className="text-3xl font-black mt-2 text-amber-600">12 шт</p>
+        <div className="bg-amber-500 text-gray-900 font-bold px-4 py-2 rounded-xl text-sm">
+          Всього позицій: {drinks.length}
         </div>
-        <div className="bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
-          <h3 className="text-gray-400 text-xs font-bold uppercase">Виручка за зміну</h3>
-          <p className="text-3xl font-black mt-2 text-green-600">8,450 грн</p>
+      </div>
+
+      {/* Таблиця напоїв / бургерів */}
+      <div className="bg-gray-800 rounded-2xl border border-gray-700 overflow-hidden shadow-xl">
+        <div className="p-6 border-b border-gray-700">
+          <h2 className="text-lg font-bold text-white">🥤 Список напоїв в базі даних (API)</h2>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-gray-700/50 text-gray-300 text-xs font-bold uppercase tracking-wider border-b border-gray-700">
+                <th className="p-4">ID</th>
+                <th className="p-4">Назва напою</th>
+                <th className="p-4">Категорія</th>
+                <th className="p-4 text-right">Ціна</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-700 text-sm text-gray-200">
+              {drinks.map((drink) => (
+                <tr key={drink.id} className="hover:bg-gray-700/30 transition">
+                  <td className="p-4 font-mono text-gray-400">#{drink.id}</td>
+                  <td className="p-4 font-bold text-white">{drink.name}</td>
+                  <td className="p-4">
+                    <span className="px-2.5 py-1 bg-gray-900 text-amber-400 rounded-lg text-xs font-semibold border border-amber-500/10">
+                      {drink.category}
+                    </span>
+                  </td>
+                  <td className="p-4 text-right font-bold text-orange-400">{drink.price} ₴</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
