@@ -1,37 +1,17 @@
-
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { FavoritesProvider } from "../contexts/FavoritesContext";
+import "./globals.css"; // або твій файл стилів
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
- });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata = {
-  title: "Крафтова Бургерна BURHER",
-  description: "Найкращі бургери та швидка доставка онлайн",
-};
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="uk">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased flex flex-col min-h-screen bg-amber-50`}>
-        <Header />
-        <main className="flex-grow">
-          {children}
-        </main>
-        <Footer />
+      <body className="flex flex-col min-h-screen bg-gray-50 text-gray-900 antialiased世">
+        <FavoritesProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </FavoritesProvider>
       </body>
     </html>
   );

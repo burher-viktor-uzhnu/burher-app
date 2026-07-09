@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDrinkById } from "../../../lib/drinks";
+import FavoriteButton from "../../../components/FavoriteButton";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -36,7 +37,15 @@ export default async function BurgerDetailsPage({ params }: Props) {
             <span className="text-7xl bg-white/10 p-4 rounded-2xl border border-white/20">{burger.emoji}</span>
             <div>
               <span className="text-xs uppercase tracking-wider bg-orange-500 px-3 py-1 rounded-full font-bold">{burger.category}</span>
-              <h1 className="text-4xl font-black mt-2">{burger.name}</h1>
+              
+              {/* Конструкція з назвою та Клієнтським островком FavoriteButton */}
+              <div className="flex items-center gap-4 mt-2">
+                <h1 className="text-4xl font-black">{burger.name}</h1>
+                <div className="bg-white/10 p-1.5 rounded-xl border border-white/10 flex items-center justify-center">
+                  <FavoriteButton drinkId={id} />
+                </div>
+              </div>
+
             </div>
           </div>
         </div>

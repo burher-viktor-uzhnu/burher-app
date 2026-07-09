@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import MenuCard from './MenuCard';
+import MenuCard from '@/components/MenuCard';
 
 const menuItems = [
   { id: 1, name: "Класик Бургер", description: "Соковита котлета, сир чеддер, мариновані огірки, фірмовий соус.", price: 160, emoji: "🍔", category: "Бургери", available: true },

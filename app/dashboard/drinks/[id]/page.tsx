@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDrinkById } from "../../../../lib/drinks";
+import DrinkActions from "../../../../components/DrinkActions";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -26,14 +27,8 @@ export default async function DashboardDrinkDetailPage({ params }: Props) {
             <span className="text-5xl bg-amber-50 p-3 rounded-xl">{drink.emoji}</span>
             <h1 className="text-3xl font-black text-gray-900 tracking-tight">{drink.name}</h1>
           </div>
-          <div className="flex gap-2">
-            <button className="bg-gray-100 text-gray-700 px-4 py-2 rounded-xl font-bold hover:bg-gray-200 transition text-sm">
-              Редагувати
-            </button>
-            <button className="bg-red-500 text-white px-4 py-2 rounded-xl font-bold hover:bg-red-600 transition text-sm">
-              Видалити
-            </button>
-          </div>
+          {/* Наш клієнтський компонент із кнопками підтвердження */}
+          <DrinkActions drinkId={id} />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-medium">
