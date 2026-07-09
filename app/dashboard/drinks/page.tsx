@@ -4,8 +4,24 @@ import Link from "next/link";
 
 export default function DrinksDashboardPage() {
   const [items, setItems] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+ const [isAdmin, setIsAdmin] = useState(false);
 
+  useEffect(() => {
+    // Дізнаємося роль з нативного API сесії NextAuth
+    fetch("/api/auth/session")
+      .then((res) => res.json())
+      .then((session) => {
+        if (session?.user?.role === "admin") setIsAdmin(true);
+      });
+
+    fetch("/api/drinks")
+      .then((res) => res.json())
+      .then((data) => {
+        setItems(Array.isArray(data) ? data : []);
+        setLoading(false);
+      })
+      .catch(() => setLoading(false));
+  }, []);
   useEffect(() => {
     fetch("/api/drinks")
       .then((res) => res.json())

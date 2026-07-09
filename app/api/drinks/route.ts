@@ -1,55 +1,55 @@
 import { NextResponse } from "next/server";
+import { authorize } from "@/lib/authorize";
 import fs from "fs";
 import path from "path";
 
 const filePath = path.join(process.cwd(), "lib", "local_database.json");
 
-// Функція для безпечного читання локального файлу
 function readLocalData() {
-  if (!fs.existsSync(filePath)) {
-    return [];
+  if (!fs.existsSync(filePath)) return { drinks: [], users: [] };
+  try {
+    const content = fs.readFileSync(filePath, "utf-8");
+    const parsed = JSON.parse(content);
+    return Array.isArray(parsed) ? { drinks: parsed, users: [] } : parsed;
+  } catch {
+    return { drinks: [], users: [] };
   }
-  const content = fs.readFileSync(filePath, "utf-8");
-  return JSON.parse(content);
 }
 
-// Функція для запису даних
 function writeLocalData(data: any) {
   fs.writeFileSync(filePath, JSON.stringify(data, null, 2), "utf-8");
 }
 
-// 1. Отримання всіх страв (GET)
 export async function GET() {
-  try {
-    const data = readLocalData();
-    return NextResponse.json(data);
-  } catch (error) {
-    return NextResponse.json({ error: "Помилка читання бази даних" }, { status: 500 });
-  }
+  const db = readLocalData();
+  return NextResponse.json(db.drinks || []);
 }
 
-// 2. Створення нової страви (POST)
 export async function POST(request: Request) {
+  // Перевірка прав: Тільки адмін може створювати нові бургери
+  const { error } = await authorize("admin");
+  if (error) return error;
+
   try {
     const body = await request.json();
-    const data = readLocalData();
+    const db = readLocalData();
 
     const newDrink = {
-      _id: String(Date.now()), // унікальний ID
+      _id: String(Date.now()),
       name: body.name,
       description: body.description,
       price: Number(body.price),
       emoji: body.emoji || "🍔",
       category: body.category,
-      available: body.available !== undefined ? body.available : true,
+      available: true,
       createdAt: new Date().toISOString(),
     };
 
-    data.push(newDrink);
-    writeLocalData(data);
+    db.drinks.push(newDrink);
+    writeLocalData(db);
 
     return NextResponse.json(newDrink, { status: 201 });
-  } catch (error) {
-    return NextResponse.json({ error: "Помилка збереження страви" }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: "Помилка збереження" }, { status: 500 });
   }
 }
