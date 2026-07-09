@@ -1,59 +1,33 @@
+"use client";
+import { useState, useEffect, use } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getDrinkById } from "../../../../lib/drinks";
-import DrinkActions from "../../../../components/DrinkActions";
 
-interface Props {
-  params: Promise<{ id: string }>;
-}
+export default function DrinkDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
+  const [burger, setBurger] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
 
-export default async function DashboardDrinkDetailPage({ params }: Props) {
-  const { id } = await params;
-  const drink = getDrinkById(id);
+  useEffect(() => {
+    fetch(`/api/drinks/${id}`).then(res => res.json()).then(data => {
+      setBurger(data);
+      setLoading(false);
+    });
+  }, [id]);
 
-  if (!drink) {
-    notFound();
-  }
+  if (loading) return <div className="py-12 text-center font-bold text-gray-400">Завантаження позиції...</div>;
+  if (!burger || burger.error) return <div className="text-center py-12 font-bold text-red-500">Позицію не знайдено</div>;
 
   return (
-    <div>
-      <Link href="/dashboard/drinks" className="text-orange-500 hover:underline font-bold mb-4 inline-block text-sm">
-        &larr; Назад до переліку меню
-      </Link>
-
-      <div className="bg-white rounded-2xl shadow-sm p-8 border border-amber-100">
-        <div className="flex flex-col sm:flex-row justify-between items-start gap-4 mb-6 pb-6 border-b border-gray-100">
-          <div className="flex items-center gap-4">
-            <span className="text-5xl bg-amber-50 p-3 rounded-xl">{drink.emoji}</span>
-            <h1 className="text-3xl font-black text-gray-900 tracking-tight">{drink.name}</h1>
-          </div>
-          {/* Наш клієнтський компонент із кнопками підтвердження */}
-          <DrinkActions drinkId={id} />
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 font-medium">
-          <div className="bg-gray-50 p-4 rounded-xl">
-            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1">Категорія</h3>
-            <p className="text-lg text-gray-950 font-bold">{drink.category}</p>
-          </div>
-          <div className="bg-gray-50 p-4 rounded-xl">
-            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1">Ціна продажу</h3>
-            <p className="text-lg text-orange-600 font-black">{drink.price} грн</p>
-          </div>
-          <div className="bg-gray-50 p-4 rounded-xl">
-            <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-1">Наявність на складі</h3>
-            {drink.available ? (
-              <span className="text-green-600 font-bold block mt-1">Доступно для замовлень</span>
-            ) : (
-              <span className="text-red-600 font-bold block mt-1">Немає заготовок</span>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-6 bg-gray-50 p-4 rounded-xl font-medium">
-          <h3 className="text-gray-400 text-xs font-bold uppercase tracking-wider mb-2">Опис для клієнтів</h3>
-          <p className="text-gray-700 leading-relaxed">{drink.description}</p>
-        </div>
+    <div className="p-4">
+      <div className="flex justify-between items-center max-w-xl mx-auto mb-4">
+        <Link href="/dashboard/drinks" className="text-orange-500 font-bold">&larr; Назад до списку</Link>
+        <Link href={`/dashboard/drinks/${id}/edit`} className="bg-amber-500 text-gray-900 font-bold px-4 py-2 rounded-xl text-sm hover:bg-amber-600 transition">✏️ Редагувати</Link>
+      </div>
+      <div className="bg-white p-6 rounded-2xl border border-amber-100 shadow-sm max-w-xl mx-auto text-gray-900">
+        <h1 className="text-3xl font-black">{burger.emoji} {burger.name}</h1>
+        <p className="text-sm font-bold text-gray-400 mt-1">Категорія: {burger.category}</p>
+        <p className="text-xl font-black text-orange-600 mt-2">{burger.price} грн</p>
+        <p className="text-gray-600 mt-4 font-medium leading-relaxed">{burger.description || "Опис складу відсутній."}</p>
       </div>
     </div>
   );
